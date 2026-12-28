@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>생활과 봉사 임명표</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --paper: #ffffff;
+    --ink: #1a1c1f;
+    --muted: #5a6069;
+    --line: #d4d8df;
+    --line-strong: #2b2f36;
+    --sec-treasures: #4a5568;
+    --sec-ministry: #b7791f;
+    --sec-living: #8b2635;
+    --hl: #ffeb3b;
+    --hl-ink: #111111;
+    --accent: #1f2937;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .app {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px 10px 28px;
+  }
+
+  @media (min-width: 640px) {
+    .app { padding: 14px 20px 32px; }
+  }
+
+  @media (min-width: 1024px) {
+    .app { padding: 18px 28px 40px; }
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(244, 245, 247, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 10px 0 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+
+  .topbar-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .app-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .app-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  @media (min-width: 640px) {
+    .controls {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #e5e7eb;
+    border-radius: 9px;
+    padding: 3px;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .tabs {
+      width: 280px;
+      flex-shrink: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tabs {
+      width: 310px;
+    }
+  }
+
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #374151;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 44px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  .tab-btn:active {
+    transform: scale(0.98);
+  }
+
+  .search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--paper);
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 0 10px;
+    min-height: 44px;
+    flex: 1;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .search-wrap:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.08);
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    min-height: 40px;
+  }
+
+  .search-input::placeholder {
+    color: #8b93a1;
+  }
+
+  .clear-btn {
+    appearance: none;
+    border: 0;
+    background: #e5e7eb;
+    color: #374151;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .clear-btn.show { display: inline-flex; }
+
+  .status-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #fffbeb;
+    border: 1px solid #f5d76e;
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+  }
+
+  .status-bar.show {
+    display: flex;
+  }
+
+  .status-text strong {
+    background: var(--hl);
+    color: var(--hl-ink);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .filter-toggle {
+    appearance: none;
+    border: 1px solid #d1d5db;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .filter-toggle[aria-pressed="true"] {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  mark.hl {
+    background: var(--hl);
+    color: var(--hl-ink);
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 4px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .board-sheet {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 12px 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  @media (min-width: 640px) {
+    .board-sheet { padding: 18px 18px 22px; }
+  }
+
+  @media (min-width: 1024px) {
+    .board-sheet { padding: 24px 26px 28px; }
+  }
+
+  .board-header {
+    border-bottom: 2.5px solid var(--line-strong);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .board-header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .board-page-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .pager-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pager-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .pager-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .pager-btn:not(:disabled):active {
+    background: #eceff4;
+  }
+
+  .pager-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 0 4px;
+  }
+
+  .weeks-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .weeks-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 18px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .weeks-grid {
+      gap: 22px 26px;
+    }
+  }
+
+  .week-block {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 12px 10px;
+    background: #ffffff;
+    min-width: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .week-block {
+      padding: 16px 18px 14px;
+    }
+    .week-row {
+      font-size: 13.8px;
+      padding: 3.5px 0;
+    }
+    .week-meta {
+      font-size: 13.5px;
+    }
+    .sec-bar {
+      font-size: 13.2px;
+      padding: 3px 9px;
+    }
+  }
+
+  .week-block.event-only {
+    background: #fafbfc;
+  }
+
+  .week-top {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    border-bottom: 1.5px solid var(--line-strong);
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+  }
+
+  .week-date {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .week-reading {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2f3540;
+  }
+
+  .week-event-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #8b2635;
+    border: 1px solid #d9a0a9;
+    background: #fdf2f4;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .week-meta {
+    font-size: 12.5px;
+    color: #2b3038;
+    margin: 4px 0 3px;
+    line-height: 1.5;
+  }
+
+  .week-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.8px;
+    padding: 2.5px 0;
+    border-bottom: 1px dashed #eceff3;
+  }
+
+  .week-row:last-child {
+    border-bottom: 0;
+  }
+
+  .week-row-title {
+    flex: 1;
+    min-width: 0;
+    color: #1f242c;
+    word-break: keep-all;
+  }
+
+  .week-row-bullet {
+    color: #6b7280;
+    margin-right: 4px;
+  }
+
+  .week-row-who {
+    flex-shrink: 0;
+    text-align: right;
+    font-weight: 600;
+    color: #111827;
+    white-space: nowrap;
+  }
+
+  .sec-bar {
+    margin: 7px 0 3px;
+    padding: 2.5px 7px;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    border-radius: 2px;
+  }
+
+  .sec-treasures { background: var(--sec-treasures); }
+  .sec-ministry { background: var(--sec-ministry); }
+  .sec-living { background: var(--sec-living); }
+
+  .event-notice {
+    padding: 22px 10px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #8b2635;
+  }
+
+  .slips-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .week-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    min-width: 0;
+  }
+
+  .week-chip {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: #374151;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 11px;
+    border-radius: 8px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .week-chip.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .slip-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .slip-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .slip-nav-bar {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .slip-card {
+    width: 100%;
+    max-width: 560px;
+    background: #ffffff;
+    border: 1.5px solid #2b2f36;
+    border-radius: 6px;
+    padding: 24px 20px 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+
+  @media (min-width: 640px) {
+    .slip-card {
+      padding: 32px 32px 24px;
+    }
+  }
+
+  .slip-head {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .slip-head-main {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #111827;
+    margin: 0 0 2px;
+  }
+
+  .slip-head-sub {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #111827;
+    margin: 0;
+  }
+
+  .slip-fields {
+    display: grid;
+    grid-template-columns: 90px 14px 1fr;
+    row-gap: 12px;
+    align-items: baseline;
+    font-size: 15.5px;
+    margin-bottom: 22px;
+  }
+
+  .slip-label {
+    font-weight: 800;
+    color: #111827;
+  }
+
+  .slip-colon {
+    font-weight: 800;
+    color: #111827;
+    text-align: center;
+  }
+
+  .slip-val {
+    border-bottom: 1px solid #9ca3af;
+    padding-bottom: 3px;
+    font-weight: 600;
+    color: #111827;
+    min-height: 24px;
+    word-break: keep-all;
+  }
+
+  .slip-val.name-val {
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .slip-place {
+    margin-bottom: 22px;
+  }
+
+  .slip-place-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 8px;
+  }
+
+  .slip-check {
+    font-size: 15px;
+    color: #111827;
+    padding: 2px 0 2px 10px;
+    font-weight: 500;
+  }
+
+  .slip-note {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #2b3038;
+    border-top: 1px solid #d1d5db;
+    padding-top: 12px;
+    margin: 0 0 14px;
+    word-break: keep-all;
+  }
+
+  .slip-chairman {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin: 0;
+  }
+
+  .slip-selector-row {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (min-width: 640px) {
+    .slip-selector-row {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      justify-content: center;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .slip-stage {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: start;
+      gap: 24px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .slip-selector-row {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      max-width: none;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      gap: 6px;
+      position: sticky;
+      top: 112px;
+    }
+    .person-pill {
+      width: 100%;
+      text-align: left;
+      border-radius: 8px;
+      padding: 0 14px;
+    }
+    .slip-main {
+      align-items: stretch;
+    }
+    .slip-nav-bar,
+    .slip-card {
+      max-width: 640px;
+    }
+    .slip-card {
+      padding: 36px 40px 28px;
+    }
+  }
+
+  .person-pill {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .person-pill.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .person-pill.matched {
+    border-color: #eab308;
+    background: #fef9c3;
+    color: #111827;
+    font-weight: 800;
+  }
+
+  .empty-state {
+    background: var(--paper);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 36px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-head">
+      <div class="title-wrap">
+        <h1 class="app-title">생활과 봉사 임명표</h1>
+        <span class="app-sub" id="subMeta"></span>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="보기 방식">
+        <button class="tab-btn" id="tabBoard" role="tab" aria-selected="true" aria-controls="panelBoard">게시용</button>
+        <button class="tab-btn" id="tabSlips" role="tab" aria-selected="false" aria-controls="panelSlips">임명장</button>
+      </div>
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          list="nameOptions"
+          placeholder="이름 검색 (예: 박대금)"
+          autocomplete="off"
+          aria-label="이름 검색"
+        >
+        <button id="clearSearch" class="clear-btn" type="button" aria-label="검색 지우기">×</button>
+        <datalist id="nameOptions"></datalist>
+      </div>
+    </div>
+  </header>
+
+  <div id="statusBar" class="status-bar" aria-live="polite">
+    <div class="status-text" id="statusText"></div>
+    <button id="filterToggle" class="filter-toggle" type="button" aria-pressed="true">검색 결과만 보기</button>
+  </div>
+
+  <section id="panelBoard" role="tabpanel" aria-labelledby="tabBoard">
+    <div class="board-page-bar" id="boardPageBar">
+      <div class="pager-group">
+        <button class="pager-btn" id="boardPrev" type="button">이전 4주</button>
+        <span class="pager-label" id="boardPageLabel"></span>
+        <button class="pager-btn" id="boardNext" type="button">다음 4주</button>
+      </div>
+      <div class="app-sub" id="boardScopeText">1월 1일주부터 2달치</div>
+    </div>
+    <div class="board-sheet">
+      <div class="board-header">
+        <h2>그리스도인 생활과 봉사</h2>
+        <span class="app-sub" id="boardRangeText"></span>
+      </div>
+      <div class="weeks-grid" id="weeksGrid"></div>
+    </div>
+  </section>
+
+  <section id="panelSlips" role="tabpanel" aria-labelledby="tabSlips" class="hidden">
+    <div class="slips-toolbar" id="slipsToolbar">
+      <div class="week-chips" id="slipWeekChips" aria-label="주차 선택"></div>
+    </div>
+    <div id="slipStage" class="slip-stage"></div>
+  </section>
+</div>
+
+<script>
+const DATA = {"congregation": "통영동부", "updated": "2026-12-28", "boardMonthsLabel": "2달치 (1~2월)", "slipMonthsLabel": "3달치 (1~3월)", "names": ["고금순", "고정용", "고종근", "권주야", "김광덕", "김미도", "김성희", "김연욱", "김영민", "김주연", "김준하", "김태현", "김화영", "남정록", "도현숙", "박대금", "박승인", "박연심", "박영배", "박정옥", "박형남", "서유진", "성지환", "송영달", "신경철", "신쌍득", "안소희", "양미남", "오성호", "오은희", "원정숙", "위미자", "유신호", "이병우", "이성환", "이윤서", "이윤우", "이종민", "이지미", "이채윤", "이행금", "이현기", "임순아", "전주영", "정명숙", "조미숙", "조용우", "주동진", "최숙자", "최현자", "추태식", "홍광준", "황경천", "황영자", "황영희"], "boardWeeks": [{"row": 51, "start": "2026-12-28", "meetingDate": "2027-01-01", "label": "12월 28일-1월 3일", "event": "", "readingBook": "에스겔 9-10장", "songs": ["119", "60", "135"], "prayerOpen": "조용우", "prayerClose": "박영배", "chairman": "이종민", "treasures": {"t1": {"title": "1. 다른 사람들이 아마겟돈에서 생존하도록 도우십시오 (10분)", "who": "주동진"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "고종근"}, "t3": {"title": "3. 성경 낭독 : 겔 9:1-11 (4분)", "who": "박승인"}}, "ministry": [{"title": "4. 대화 시작하기 (3분)", "student": "도현숙", "assistant": "황영희", "num": 4}, {"title": "5. 관심이 자라도록 돕기 (4분)", "student": "박정옥", "assistant": "박연심", "num": 5}, {"title": "6. 우리의 신앙 설명하기 (5분)", "student": "서유진", "assistant": "김준하", "num": 6}], "christianLiving": [{"title": "7. 우리 자신과 우리의 소식을 듣는 사람들을 구원하는 방법 (15분)", "who": "송영달", "ast": ""}, {"title": "8. 회중 성서 연구 : 「용하」 23장 (30분)", "who": "김광덕", "ast": "박대금"}], "slips": [{"student": "박승인", "assistant": "", "date": "2027-01-01", "num": 3, "hall": "회관", "chairman": "이종민", "taskTitle": "3. 성경 낭독 : 겔 9:1-11 (4분)"}, {"student": "도현숙", "assistant": "황영희", "date": "2027-01-01", "num": 4, "hall": "회관", "chairman": "이종민", "taskTitle": "4. 대화 시작하기 (3분)"}, {"student": "박정옥", "assistant": "박연심", "date": "2027-01-01", "num": 5, "hall": "회관", "chairman": "이종민", "taskTitle": "5. 관심이 자라도록 돕기 (4분)"}, {"student": "서유진", "assistant": "김준하", "date": "2027-01-01", "num": 6, "hall": "회관", "chairman": "이종민", "taskTitle": "6. 우리의 신앙 설명하기 (5분)"}]}, {"row": 52, "start": "2027-01-04", "meetingDate": "2027-01-08", "label": "1월 4-10일", "event": "순회 방문", "readingBook": "에스겔 11-12장", "songs": ["83", "2", "164"], "prayerOpen": "고정용", "prayerClose": "오성호", "chairman": "성지환", "treasures": {"t1": {"title": "1. ‘그들이 혹시 유의해서 볼지도 모른다’ (10분)", "who": "박대금"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "신쌍득"}, "t3": {"title": "3. 성경 낭독 : 겔 12:17-28 (4분)", "who": "서유진"}}, "ministry": [{"title": "4. 관심이 자라도록 돕기 (3분)", "student": "이지미", "assistant": "조미숙", "num": 4}, {"title": "5. 관심이 자라도록 돕기 (4분)", "student": "김준하", "assistant": "박승인", "num": 5}, {"title": "6. 뭐라고 말할 것입니까?", "student": "김태현", "assistant": "", "num": 6}], "christianLiving": [{"title": "7. 다양한 영적 활동에 희생적으로 자원하여 기쁨을 얻도록 격려함 (15분)", "who": "김광덕", "ast": ""}, {"title": "8. 회중 성서 연구 : 봉사 강연 (30분)", "who": "홍광준", "ast": ""}], "slips": [{"student": "서유진", "assistant": "", "date": "2027-01-08", "num": 3, "hall": "회관", "chairman": "성지환", "taskTitle": "3. 성경 낭독 : 겔 12:17-28 (4분)"}, {"student": "이지미", "assistant": "조미숙", "date": "2027-01-08", "num": 4, "hall": "회관", "chairman": "성지환", "taskTitle": "4. 관심이 자라도록 돕기 (3분)"}, {"student": "김준하", "assistant": "박승인", "date": "2027-01-08", "num": 5, "hall": "회관", "chairman": "성지환", "taskTitle": "5. 관심이 자라도록 돕기 (4분)"}, {"student": "김태현", "assistant": "", "date": "2027-01-08", "num": 6, "hall": "회관", "chairman": "성지환", "taskTitle": "6. 뭐라고 말할 것입니까?"}]}, {"row": 53, "start": "2027-01-11", "meetingDate": "2027-01-15", "label": "1월 11-17일", "event": "", "readingBook": "에스겔 13-14장", "songs": ["39", "56", "98"], "prayerOpen": "주동진", "prayerClose": "황경천", "chairman": "김태현", "treasures": {"t1": {"title": "1. 여호와께서는 옳은 일을 하려는 우리의 노력을 소중히 여기십니다 (10분)", "who": "이종민"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "김준하"}, "t3": {"title": "3. 성경 낭독 : 겔 14:12-23 (4분)", "who": "김연욱"}}, "ministry": [{"title": "4. 대화 시작하기 (3분)", "student": "박형남", "assistant": "유신호", "num": 4}, {"title": "5. 관심이 자라도록 돕기 (4분)", "student": "위미자", "assistant": "황영자", "num": 5}, {"title": "6. 우리의 신앙 설명하기 (5분)", "student": "이행금", "assistant": "김화영", "num": 6}], "christianLiving": [{"title": "7. 어릴 때부터 이 길이 옳다는 확신을 기르십시오 (15분)", "who": "오성호", "ast": ""}, {"title": "8. 회중 성서 연구 : 「하진」 26장 7-11항, 보충 자료 26-나 및 26-다 (30분)", "who": "이채윤", "ast": "전주영"}], "slips": [{"student": "김연욱", "assistant": "", "date": "2027-01-15", "num": 3, "hall": "회관", "chairman": "김태현", "taskTitle": "3. 성경 낭독 : 겔 14:12-23 (4분)"}, {"student": "박형남", "assistant": "유신호", "date": "2027-01-15", "num": 4, "hall": "회관", "chairman": "김태현", "taskTitle": "4. 대화 시작하기 (3분)"}, {"student": "위미자", "assistant": "황영자", "date": "2027-01-15", "num": 5, "hall": "회관", "chairman": "김태현", "taskTitle": "5. 관심이 자라도록 돕기 (4분)"}, {"student": "이행금", "assistant": "김화영", "date": "2027-01-15", "num": 6, "hall": "회관", "chairman": "김태현", "taskTitle": "6. 우리의 신앙 설명하기 (5분)"}]}, {"row": 54, "start": "2027-01-18", "meetingDate": "2027-01-22", "label": "1월 18-24일", "event": "", "readingBook": "에스겔 15-16장", "songs": ["130", "58", "159"], "prayerOpen": "남정록", "prayerClose": "박대금", "chairman": "조용우", "treasures": {"t1": {"title": "1. “내가 다시는 노하지 않을 것이다” (10분)", "who": "주동진"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "이성환"}, "t3": {"title": "3. 성경 낭독 : 겔 16:53-63 (4분)", "who": "서유진"}}, "ministry": [{"title": "4. 대화 시작하기 (3분)", "student": "오은희", "assistant": "원정숙", "num": 4}, {"title": "5. 관심이 자라도록 돕기 (4분)", "student": "안소희", "assistant": "김미도", "num": 5}, {"title": "6. 우리의 신앙 설명하기 (5분)", "student": "추태식", "assistant": "", "num": 6}], "christianLiving": [{"title": "7. 잊지 말고 다시 찾아가십시오 (15분)", "who": "이종민", "ast": ""}, {"title": "8. 회중 성서 연구 : 「하진」 26장 12-24항, 보충 자료 26-라 (30분)", "who": "김태현", "ast": "성지환"}], "slips": [{"student": "서유진", "assistant": "", "date": "2027-01-22", "num": 3, "hall": "회관", "chairman": "조용우", "taskTitle": "3. 성경 낭독 : 겔 16:53-63 (4분)"}, {"student": "오은희", "assistant": "원정숙", "date": "2027-01-22", "num": 4, "hall": "회관", "chairman": "조용우", "taskTitle": "4. 대화 시작하기 (3분)"}, {"student": "안소희", "assistant": "김미도", "date": "2027-01-22", "num": 5, "hall": "회관", "chairman": "조용우", "taskTitle": "5. 관심이 자라도록 돕기 (4분)"}, {"student": "추태식", "assistant": "", "date": "2027-01-22", "num": 6, "hall": "회관", "chairman": "조용우", "taskTitle": "6. 우리의 신앙 설명하기 (5분)"}]}, {"row": 55, "start": "2027-01-25", "meetingDate": "2027-01-29", "label": "1월 25-31일", "event": "", "readingBook": "에스겔 17-18장", "songs": ["30", "3", "94"], "prayerOpen": "김영민", "prayerClose": "이채윤", "chairman": "박대금", "treasures": {"t1": {"title": "1. 우리는 자신의 행동에 대해 여호와께 책임을 져야 합니다 (10분)", "who": "송영달"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "추태식"}, "t3": {"title": "3. 성경 낭독 : 겔 18:1-13 (4분)", "who": "이현기"}}, "ministry": [{"title": "4. 제자가 되도록 돕기 (2분) 사회자의 연설.", "student": "박대금", "assistant": "", "num": 4}, {"title": "5. 제자가 되도록 돕기 (3분)", "student": "최현자", "assistant": "김주연", "num": 5}, {"title": "6. 제자가 되도록 돕기 (3분)", "student": "김태현", "assistant": "이윤우", "num": 6}, {"title": "7. 제자가 되도록 돕기 (4분)", "student": "최숙자", "assistant": "양미남", "num": 7}], "christianLiving": [{"title": "8. 건강 문제가 있을 때 여호와를 의지하십시오 (15분)", "who": "주동진", "ast": ""}, {"title": "9. 회중 성서 연구 : 「하진」 26장 보충 자료 “에스겔서에서 얻을 수 있는 유익” (30분)", "who": "성지환", "ast": "김준하"}], "slips": [{"student": "이현기", "assistant": "", "date": "2027-01-29", "num": 3, "hall": "회관", "chairman": "박대금", "taskTitle": "3. 성경 낭독 : 겔 18:1-13 (4분)"}, {"student": "박대금", "assistant": "", "date": "2027-01-29", "num": 4, "hall": "회관", "chairman": "박대금", "taskTitle": "4. 제자가 되도록 돕기 (2분) 사회자의 연설."}, {"student": "최현자", "assistant": "김주연", "date": "2027-01-29", "num": 5, "hall": "회관", "chairman": "박대금", "taskTitle": "5. 제자가 되도록 돕기 (3분)"}, {"student": "김태현", "assistant": "이윤우", "date": "2027-01-29", "num": 6, "hall": "회관", "chairman": "박대금", "taskTitle": "6. 제자가 되도록 돕기 (3분)"}, {"student": "최숙자", "assistant": "양미남", "date": "2027-01-29", "num": 7, "hall": "회관", "chairman": "박대금", "taskTitle": "7. 제자가 되도록 돕기 (4분)"}]}, {"row": 56, "start": "2027-02-01", "meetingDate": "2027-02-05", "label": "2월 1-7일", "event": "", "readingBook": "에스겔 19-20장", "songs": ["11", "76", "128"], "prayerOpen": "김준하", "prayerClose": "성지환", "chairman": "김광덕", "treasures": {"t1": {"title": "1. “나는 내 이름을 위해 행동하였다” (10분)", "who": "오성호"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "박승인"}, "t3": {"title": "3. 성경 낭독 : 겔 20:1-10 (4분)", "who": "이병우"}}, "ministry": [{"title": "4. 뭐라고 말할 것입니까?", "student": "조용우", "assistant": "", "num": 4}, {"title": "5. 관심이 자라도록 돕기", "student": "정명숙", "assistant": "김성희", "num": 5}, {"title": "6. 연설", "student": "신경철", "assistant": "", "num": 6}], "christianLiving": [{"title": "7. 봉사의 직무에 대한 열심을 유지하는 방법 (15분)", "who": "박대금", "ast": ""}, {"title": "8. 회중 성서 연구 : 「용하」 24장 (30분)", "who": "이종민", "ast": "김태현"}], "slips": [{"student": "이병우", "assistant": "", "date": "2027-02-05", "num": 3, "hall": "회관", "chairman": "김광덕", "taskTitle": "3. 성경 낭독 : 겔 20:1-10 (4분)"}, {"student": "조용우", "assistant": "", "date": "2027-02-05", "num": 4, "hall": "회관", "chairman": "김광덕", "taskTitle": "4. 뭐라고 말할 것입니까?"}, {"student": "정명숙", "assistant": "김성희", "date": "2027-02-05", "num": 5, "hall": "회관", "chairman": "김광덕", "taskTitle": "5. 관심이 자라도록 돕기"}, {"student": "신경철", "assistant": "", "date": "2027-02-05", "num": 6, "hall": "회관", "chairman": "김광덕", "taskTitle": "6. 연설"}]}, {"row": 57, "start": "2027-02-08", "meetingDate": "2027-02-12", "label": "2월 8-14일", "event": "", "readingBook": "에스겔 21-22장", "songs": ["122", "104", "114"], "prayerOpen": "김태현", "prayerClose": "송영달", "chairman": "성지환", "treasures": {"t1": {"title": "1. 도덕적으로 타락한 세상에서 깨끗한 상태를 유지하십시오 (10분)", "who": "박승인"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "고종근"}, "t3": {"title": "3. 성경 낭독 : 겔 22:1-12 (4분)", "who": "김준하"}}, "ministry": [{"title": "4. 대화 시작하기", "student": "권주야", "assistant": "이종민", "num": 4}, {"title": "5. 관심이 자라도록 돕기", "student": "고금순", "assistant": "임순아", "num": 5}, {"title": "6. 우리의 신앙 설명하기", "student": "김화영", "assistant": "이윤서", "num": 6}], "christianLiving": [{"title": "7. 깨끗한 양심으로 여호와를 섬기십시오 (15분)", "who": "이채윤", "ast": ""}, {"title": "8. 회중 성서 연구 : 「용하」 25장 (30분)", "who": "조용우", "ast": "박대금"}], "slips": [{"student": "김준하", "assistant": "", "date": "2027-02-12", "num": 3, "hall": "회관", "chairman": "성지환", "taskTitle": "3. 성경 낭독 : 겔 22:1-12 (4분)"}, {"student": "권주야", "assistant": "이종민", "date": "2027-02-12", "num": 4, "hall": "회관", "chairman": "성지환", "taskTitle": "4. 대화 시작하기"}, {"student": "고금순", "assistant": "임순아", "date": "2027-02-12", "num": 5, "hall": "회관", "chairman": "성지환", "taskTitle": "5. 관심이 자라도록 돕기"}, {"student": "김화영", "assistant": "이윤서", "date": "2027-02-12", "num": 6, "hall": "회관", "chairman": "성지환", "taskTitle": "6. 우리의 신앙 설명하기"}]}], "slipWeeks": [{"row": 51, "start": "2026-12-28", "meetingDate": "2027-01-01", "label": "12월 28일-1월 3일", "event": "", "readingBook": "에스겔 9-10장", "songs": ["119", "60", "135"], "prayerOpen": "조용우", "prayerClose": "박영배", "chairman": "이종민", "treasures": {"t1": {"title": "1. 다른 사람들이 아마겟돈에서 생존하도록 도우십시오 (10분)", "who": "주동진"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "고종근"}, "t3": {"title": "3. 성경 낭독 : 겔 9:1-11 (4분)", "who": "박승인"}}, "ministry": [{"title": "4. 대화 시작하기 (3분)", "student": "도현숙", "assistant": "황영희", "num": 4}, {"title": "5. 관심이 자라도록 돕기 (4분)", "student": "박정옥", "assistant": "박연심", "num": 5}, {"title": "6. 우리의 신앙 설명하기 (5분)", "student": "서유진", "assistant": "김준하", "num": 6}], "christianLiving": [{"title": "7. 우리 자신과 우리의 소식을 듣는 사람들을 구원하는 방법 (15분)", "who": "송영달", "ast": ""}, {"title": "8. 회중 성서 연구 : 「용하」 23장 (30분)", "who": "김광덕", "ast": "박대금"}], "slips": [{"student": "박승인", "assistant": "", "date": "2027-01-01", "num": 3, "hall": "회관", "chairman": "이종민", "taskTitle": "3. 성경 낭독 : 겔 9:1-11 (4분)"}, {"student": "도현숙", "assistant": "황영희", "date": "2027-01-01", "num": 4, "hall": "회관", "chairman": "이종민", "taskTitle": "4. 대화 시작하기 (3분)"}, {"student": "박정옥", "assistant": "박연심", "date": "2027-01-01", "num": 5, "hall": "회관", "chairman": "이종민", "taskTitle": "5. 관심이 자라도록 돕기 (4분)"}, {"student": "서유진", "assistant": "김준하", "date": "2027-01-01", "num": 6, "hall": "회관", "chairman": "이종민", "taskTitle": "6. 우리의 신앙 설명하기 (5분)"}]}, {"row": 52, "start": "2027-01-04", "meetingDate": "2027-01-08", "label": "1월 4-10일", "event": "순회 방문", "readingBook": "에스겔 11-12장", "songs": ["83", "2", "164"], "prayerOpen": "고정용", "prayerClose": "오성호", "chairman": "성지환", "treasures": {"t1": {"title": "1. ‘그들이 혹시 유의해서 볼지도 모른다’ (10분)", "who": "박대금"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "신쌍득"}, "t3": {"title": "3. 성경 낭독 : 겔 12:17-28 (4분)", "who": "서유진"}}, "ministry": [{"title": "4. 관심이 자라도록 돕기 (3분)", "student": "이지미", "assistant": "조미숙", "num": 4}, {"title": "5. 관심이 자라도록 돕기 (4분)", "student": "김준하", "assistant": "박승인", "num": 5}, {"title": "6. 뭐라고 말할 것입니까?", "student": "김태현", "assistant": "", "num": 6}], "christianLiving": [{"title": "7. 다양한 영적 활동에 희생적으로 자원하여 기쁨을 얻도록 격려함 (15분)", "who": "김광덕", "ast": ""}, {"title": "8. 회중 성서 연구 : 봉사 강연 (30분)", "who": "홍광준", "ast": ""}], "slips": [{"student": "서유진", "assistant": "", "date": "2027-01-08", "num": 3, "hall": "회관", "chairman": "성지환", "taskTitle": "3. 성경 낭독 : 겔 12:17-28 (4분)"}, {"student": "이지미", "assistant": "조미숙", "date": "2027-01-08", "num": 4, "hall": "회관", "chairman": "성지환", "taskTitle": "4. 관심이 자라도록 돕기 (3분)"}, {"student": "김준하", "assistant": "박승인", "date": "2027-01-08", "num": 5, "hall": "회관", "chairman": "성지환", "taskTitle": "5. 관심이 자라도록 돕기 (4분)"}, {"student": "김태현", "assistant": "", "date": "2027-01-08", "num": 6, "hall": "회관", "chairman": "성지환", "taskTitle": "6. 뭐라고 말할 것입니까?"}]}, {"row": 53, "start": "2027-01-11", "meetingDate": "2027-01-15", "label": "1월 11-17일", "event": "", "readingBook": "에스겔 13-14장", "songs": ["39", "56", "98"], "prayerOpen": "주동진", "prayerClose": "황경천", "chairman": "김태현", "treasures": {"t1": {"title": "1. 여호와께서는 옳은 일을 하려는 우리의 노력을 소중히 여기십니다 (10분)", "who": "이종민"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "김준하"}, "t3": {"title": "3. 성경 낭독 : 겔 14:12-23 (4분)", "who": "김연욱"}}, "ministry": [{"title": "4. 대화 시작하기 (3분)", "student": "박형남", "assistant": "유신호", "num": 4}, {"title": "5. 관심이 자라도록 돕기 (4분)", "student": "위미자", "assistant": "황영자", "num": 5}, {"title": "6. 우리의 신앙 설명하기 (5분)", "student": "이행금", "assistant": "김화영", "num": 6}], "christianLiving": [{"title": "7. 어릴 때부터 이 길이 옳다는 확신을 기르십시오 (15분)", "who": "오성호", "ast": ""}, {"title": "8. 회중 성서 연구 : 「하진」 26장 7-11항, 보충 자료 26-나 및 26-다 (30분)", "who": "이채윤", "ast": "전주영"}], "slips": [{"student": "김연욱", "assistant": "", "date": "2027-01-15", "num": 3, "hall": "회관", "chairman": "김태현", "taskTitle": "3. 성경 낭독 : 겔 14:12-23 (4분)"}, {"student": "박형남", "assistant": "유신호", "date": "2027-01-15", "num": 4, "hall": "회관", "chairman": "김태현", "taskTitle": "4. 대화 시작하기 (3분)"}, {"student": "위미자", "assistant": "황영자", "date": "2027-01-15", "num": 5, "hall": "회관", "chairman": "김태현", "taskTitle": "5. 관심이 자라도록 돕기 (4분)"}, {"student": "이행금", "assistant": "김화영", "date": "2027-01-15", "num": 6, "hall": "회관", "chairman": "김태현", "taskTitle": "6. 우리의 신앙 설명하기 (5분)"}]}, {"row": 54, "start": "2027-01-18", "meetingDate": "2027-01-22", "label": "1월 18-24일", "event": "", "readingBook": "에스겔 15-16장", "songs": ["130", "58", "159"], "prayerOpen": "남정록", "prayerClose": "박대금", "chairman": "조용우", "treasures": {"t1": {"title": "1. “내가 다시는 노하지 않을 것이다” (10분)", "who": "주동진"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "이성환"}, "t3": {"title": "3. 성경 낭독 : 겔 16:53-63 (4분)", "who": "서유진"}}, "ministry": [{"title": "4. 대화 시작하기 (3분)", "student": "오은희", "assistant": "원정숙", "num": 4}, {"title": "5. 관심이 자라도록 돕기 (4분)", "student": "안소희", "assistant": "김미도", "num": 5}, {"title": "6. 우리의 신앙 설명하기 (5분)", "student": "추태식", "assistant": "", "num": 6}], "christianLiving": [{"title": "7. 잊지 말고 다시 찾아가십시오 (15분)", "who": "이종민", "ast": ""}, {"title": "8. 회중 성서 연구 : 「하진」 26장 12-24항, 보충 자료 26-라 (30분)", "who": "김태현", "ast": "성지환"}], "slips": [{"student": "서유진", "assistant": "", "date": "2027-01-22", "num": 3, "hall": "회관", "chairman": "조용우", "taskTitle": "3. 성경 낭독 : 겔 16:53-63 (4분)"}, {"student": "오은희", "assistant": "원정숙", "date": "2027-01-22", "num": 4, "hall": "회관", "chairman": "조용우", "taskTitle": "4. 대화 시작하기 (3분)"}, {"student": "안소희", "assistant": "김미도", "date": "2027-01-22", "num": 5, "hall": "회관", "chairman": "조용우", "taskTitle": "5. 관심이 자라도록 돕기 (4분)"}, {"student": "추태식", "assistant": "", "date": "2027-01-22", "num": 6, "hall": "회관", "chairman": "조용우", "taskTitle": "6. 우리의 신앙 설명하기 (5분)"}]}, {"row": 55, "start": "2027-01-25", "meetingDate": "2027-01-29", "label": "1월 25-31일", "event": "", "readingBook": "에스겔 17-18장", "songs": ["30", "3", "94"], "prayerOpen": "김영민", "prayerClose": "이채윤", "chairman": "박대금", "treasures": {"t1": {"title": "1. 우리는 자신의 행동에 대해 여호와께 책임을 져야 합니다 (10분)", "who": "송영달"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "추태식"}, "t3": {"title": "3. 성경 낭독 : 겔 18:1-13 (4분)", "who": "이현기"}}, "ministry": [{"title": "4. 제자가 되도록 돕기 (2분) 사회자의 연설.", "student": "박대금", "assistant": "", "num": 4}, {"title": "5. 제자가 되도록 돕기 (3분)", "student": "최현자", "assistant": "김주연", "num": 5}, {"title": "6. 제자가 되도록 돕기 (3분)", "student": "김태현", "assistant": "이윤우", "num": 6}, {"title": "7. 제자가 되도록 돕기 (4분)", "student": "최숙자", "assistant": "양미남", "num": 7}], "christianLiving": [{"title": "8. 건강 문제가 있을 때 여호와를 의지하십시오 (15분)", "who": "주동진", "ast": ""}, {"title": "9. 회중 성서 연구 : 「하진」 26장 보충 자료 “에스겔서에서 얻을 수 있는 유익” (30분)", "who": "성지환", "ast": "김준하"}], "slips": [{"student": "이현기", "assistant": "", "date": "2027-01-29", "num": 3, "hall": "회관", "chairman": "박대금", "taskTitle": "3. 성경 낭독 : 겔 18:1-13 (4분)"}, {"student": "박대금", "assistant": "", "date": "2027-01-29", "num": 4, "hall": "회관", "chairman": "박대금", "taskTitle": "4. 제자가 되도록 돕기 (2분) 사회자의 연설."}, {"student": "최현자", "assistant": "김주연", "date": "2027-01-29", "num": 5, "hall": "회관", "chairman": "박대금", "taskTitle": "5. 제자가 되도록 돕기 (3분)"}, {"student": "김태현", "assistant": "이윤우", "date": "2027-01-29", "num": 6, "hall": "회관", "chairman": "박대금", "taskTitle": "6. 제자가 되도록 돕기 (3분)"}, {"student": "최숙자", "assistant": "양미남", "date": "2027-01-29", "num": 7, "hall": "회관", "chairman": "박대금", "taskTitle": "7. 제자가 되도록 돕기 (4분)"}]}, {"row": 56, "start": "2027-02-01", "meetingDate": "2027-02-05", "label": "2월 1-7일", "event": "", "readingBook": "에스겔 19-20장", "songs": ["11", "76", "128"], "prayerOpen": "김준하", "prayerClose": "성지환", "chairman": "김광덕", "treasures": {"t1": {"title": "1. “나는 내 이름을 위해 행동하였다” (10분)", "who": "오성호"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "박승인"}, "t3": {"title": "3. 성경 낭독 : 겔 20:1-10 (4분)", "who": "이병우"}}, "ministry": [{"title": "4. 뭐라고 말할 것입니까?", "student": "조용우", "assistant": "", "num": 4}, {"title": "5. 관심이 자라도록 돕기", "student": "정명숙", "assistant": "김성희", "num": 5}, {"title": "6. 연설", "student": "신경철", "assistant": "", "num": 6}], "christianLiving": [{"title": "7. 봉사의 직무에 대한 열심을 유지하는 방법 (15분)", "who": "박대금", "ast": ""}, {"title": "8. 회중 성서 연구 : 「용하」 24장 (30분)", "who": "이종민", "ast": "김태현"}], "slips": [{"student": "이병우", "assistant": "", "date": "2027-02-05", "num": 3, "hall": "회관", "chairman": "김광덕", "taskTitle": "3. 성경 낭독 : 겔 20:1-10 (4분)"}, {"student": "조용우", "assistant": "", "date": "2027-02-05", "num": 4, "hall": "회관", "chairman": "김광덕", "taskTitle": "4. 뭐라고 말할 것입니까?"}, {"student": "정명숙", "assistant": "김성희", "date": "2027-02-05", "num": 5, "hall": "회관", "chairman": "김광덕", "taskTitle": "5. 관심이 자라도록 돕기"}, {"student": "신경철", "assistant": "", "date": "2027-02-05", "num": 6, "hall": "회관", "chairman": "김광덕", "taskTitle": "6. 연설"}]}, {"row": 57, "start": "2027-02-08", "meetingDate": "2027-02-12", "label": "2월 8-14일", "event": "", "readingBook": "에스겔 21-22장", "songs": ["122", "104", "114"], "prayerOpen": "김태현", "prayerClose": "송영달", "chairman": "성지환", "treasures": {"t1": {"title": "1. 도덕적으로 타락한 세상에서 깨끗한 상태를 유지하십시오 (10분)", "who": "박승인"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "고종근"}, "t3": {"title": "3. 성경 낭독 : 겔 22:1-12 (4분)", "who": "김준하"}}, "ministry": [{"title": "4. 대화 시작하기", "student": "권주야", "assistant": "이종민", "num": 4}, {"title": "5. 관심이 자라도록 돕기", "student": "고금순", "assistant": "임순아", "num": 5}, {"title": "6. 우리의 신앙 설명하기", "student": "김화영", "assistant": "이윤서", "num": 6}], "christianLiving": [{"title": "7. 깨끗한 양심으로 여호와를 섬기십시오 (15분)", "who": "이채윤", "ast": ""}, {"title": "8. 회중 성서 연구 : 「용하」 25장 (30분)", "who": "조용우", "ast": "박대금"}], "slips": [{"student": "김준하", "assistant": "", "date": "2027-02-12", "num": 3, "hall": "회관", "chairman": "성지환", "taskTitle": "3. 성경 낭독 : 겔 22:1-12 (4분)"}, {"student": "권주야", "assistant": "이종민", "date": "2027-02-12", "num": 4, "hall": "회관", "chairman": "성지환", "taskTitle": "4. 대화 시작하기"}, {"student": "고금순", "assistant": "임순아", "date": "2027-02-12", "num": 5, "hall": "회관", "chairman": "성지환", "taskTitle": "5. 관심이 자라도록 돕기"}, {"student": "김화영", "assistant": "이윤서", "date": "2027-02-12", "num": 6, "hall": "회관", "chairman": "성지환", "taskTitle": "6. 우리의 신앙 설명하기"}]}, {"row": 63, "start": "2027-03-22", "meetingDate": "2027-03-26", "label": "3월 22-28일", "event": "기념식", "readingBook": "", "songs": [], "prayerOpen": "", "prayerClose": "", "chairman": "", "treasures": {"t1": {"title": "", "who": ""}, "t2": {"title": "2. 영적 보물 찾기", "who": ""}, "t3": {"title": "3. 성경 낭독", "who": ""}}, "ministry": [], "christianLiving": [], "slips": []}], "weeks": [{"row": 51, "start": "2026-12-28", "meetingDate": "2027-01-01", "label": "12월 28일-1월 3일", "event": "", "readingBook": "에스겔 9-10장", "songs": ["119", "60", "135"], "prayerOpen": "조용우", "prayerClose": "박영배", "chairman": "이종민", "treasures": {"t1": {"title": "1. 다른 사람들이 아마겟돈에서 생존하도록 도우십시오 (10분)", "who": "주동진"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "고종근"}, "t3": {"title": "3. 성경 낭독 : 겔 9:1-11 (4분)", "who": "박승인"}}, "ministry": [{"title": "4. 대화 시작하기 (3분)", "student": "도현숙", "assistant": "황영희", "num": 4}, {"title": "5. 관심이 자라도록 돕기 (4분)", "student": "박정옥", "assistant": "박연심", "num": 5}, {"title": "6. 우리의 신앙 설명하기 (5분)", "student": "서유진", "assistant": "김준하", "num": 6}], "christianLiving": [{"title": "7. 우리 자신과 우리의 소식을 듣는 사람들을 구원하는 방법 (15분)", "who": "송영달", "ast": ""}, {"title": "8. 회중 성서 연구 : 「용하」 23장 (30분)", "who": "김광덕", "ast": "박대금"}], "slips": [{"student": "박승인", "assistant": "", "date": "2027-01-01", "num": 3, "hall": "회관", "chairman": "이종민", "taskTitle": "3. 성경 낭독 : 겔 9:1-11 (4분)"}, {"student": "도현숙", "assistant": "황영희", "date": "2027-01-01", "num": 4, "hall": "회관", "chairman": "이종민", "taskTitle": "4. 대화 시작하기 (3분)"}, {"student": "박정옥", "assistant": "박연심", "date": "2027-01-01", "num": 5, "hall": "회관", "chairman": "이종민", "taskTitle": "5. 관심이 자라도록 돕기 (4분)"}, {"student": "서유진", "assistant": "김준하", "date": "2027-01-01", "num": 6, "hall": "회관", "chairman": "이종민", "taskTitle": "6. 우리의 신앙 설명하기 (5분)"}]}, {"row": 52, "start": "2027-01-04", "meetingDate": "2027-01-08", "label": "1월 4-10일", "event": "순회 방문", "readingBook": "에스겔 11-12장", "songs": ["83", "2", "164"], "prayerOpen": "고정용", "prayerClose": "오성호", "chairman": "성지환", "treasures": {"t1": {"title": "1. ‘그들이 혹시 유의해서 볼지도 모른다’ (10분)", "who": "박대금"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "신쌍득"}, "t3": {"title": "3. 성경 낭독 : 겔 12:17-28 (4분)", "who": "서유진"}}, "ministry": [{"title": "4. 관심이 자라도록 돕기 (3분)", "student": "이지미", "assistant": "조미숙", "num": 4}, {"title": "5. 관심이 자라도록 돕기 (4분)", "student": "김준하", "assistant": "박승인", "num": 5}, {"title": "6. 뭐라고 말할 것입니까?", "student": "김태현", "assistant": "", "num": 6}], "christianLiving": [{"title": "7. 다양한 영적 활동에 희생적으로 자원하여 기쁨을 얻도록 격려함 (15분)", "who": "김광덕", "ast": ""}, {"title": "8. 회중 성서 연구 : 봉사 강연 (30분)", "who": "홍광준", "ast": ""}], "slips": [{"student": "서유진", "assistant": "", "date": "2027-01-08", "num": 3, "hall": "회관", "chairman": "성지환", "taskTitle": "3. 성경 낭독 : 겔 12:17-28 (4분)"}, {"student": "이지미", "assistant": "조미숙", "date": "2027-01-08", "num": 4, "hall": "회관", "chairman": "성지환", "taskTitle": "4. 관심이 자라도록 돕기 (3분)"}, {"student": "김준하", "assistant": "박승인", "date": "2027-01-08", "num": 5, "hall": "회관", "chairman": "성지환", "taskTitle": "5. 관심이 자라도록 돕기 (4분)"}, {"student": "김태현", "assistant": "", "date": "2027-01-08", "num": 6, "hall": "회관", "chairman": "성지환", "taskTitle": "6. 뭐라고 말할 것입니까?"}]}, {"row": 53, "start": "2027-01-11", "meetingDate": "2027-01-15", "label": "1월 11-17일", "event": "", "readingBook": "에스겔 13-14장", "songs": ["39", "56", "98"], "prayerOpen": "주동진", "prayerClose": "황경천", "chairman": "김태현", "treasures": {"t1": {"title": "1. 여호와께서는 옳은 일을 하려는 우리의 노력을 소중히 여기십니다 (10분)", "who": "이종민"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "김준하"}, "t3": {"title": "3. 성경 낭독 : 겔 14:12-23 (4분)", "who": "김연욱"}}, "ministry": [{"title": "4. 대화 시작하기 (3분)", "student": "박형남", "assistant": "유신호", "num": 4}, {"title": "5. 관심이 자라도록 돕기 (4분)", "student": "위미자", "assistant": "황영자", "num": 5}, {"title": "6. 우리의 신앙 설명하기 (5분)", "student": "이행금", "assistant": "김화영", "num": 6}], "christianLiving": [{"title": "7. 어릴 때부터 이 길이 옳다는 확신을 기르십시오 (15분)", "who": "오성호", "ast": ""}, {"title": "8. 회중 성서 연구 : 「하진」 26장 7-11항, 보충 자료 26-나 및 26-다 (30분)", "who": "이채윤", "ast": "전주영"}], "slips": [{"student": "김연욱", "assistant": "", "date": "2027-01-15", "num": 3, "hall": "회관", "chairman": "김태현", "taskTitle": "3. 성경 낭독 : 겔 14:12-23 (4분)"}, {"student": "박형남", "assistant": "유신호", "date": "2027-01-15", "num": 4, "hall": "회관", "chairman": "김태현", "taskTitle": "4. 대화 시작하기 (3분)"}, {"student": "위미자", "assistant": "황영자", "date": "2027-01-15", "num": 5, "hall": "회관", "chairman": "김태현", "taskTitle": "5. 관심이 자라도록 돕기 (4분)"}, {"student": "이행금", "assistant": "김화영", "date": "2027-01-15", "num": 6, "hall": "회관", "chairman": "김태현", "taskTitle": "6. 우리의 신앙 설명하기 (5분)"}]}, {"row": 54, "start": "2027-01-18", "meetingDate": "2027-01-22", "label": "1월 18-24일", "event": "", "readingBook": "에스겔 15-16장", "songs": ["130", "58", "159"], "prayerOpen": "남정록", "prayerClose": "박대금", "chairman": "조용우", "treasures": {"t1": {"title": "1. “내가 다시는 노하지 않을 것이다” (10분)", "who": "주동진"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "이성환"}, "t3": {"title": "3. 성경 낭독 : 겔 16:53-63 (4분)", "who": "서유진"}}, "ministry": [{"title": "4. 대화 시작하기 (3분)", "student": "오은희", "assistant": "원정숙", "num": 4}, {"title": "5. 관심이 자라도록 돕기 (4분)", "student": "안소희", "assistant": "김미도", "num": 5}, {"title": "6. 우리의 신앙 설명하기 (5분)", "student": "추태식", "assistant": "", "num": 6}], "christianLiving": [{"title": "7. 잊지 말고 다시 찾아가십시오 (15분)", "who": "이종민", "ast": ""}, {"title": "8. 회중 성서 연구 : 「하진」 26장 12-24항, 보충 자료 26-라 (30분)", "who": "김태현", "ast": "성지환"}], "slips": [{"student": "서유진", "assistant": "", "date": "2027-01-22", "num": 3, "hall": "회관", "chairman": "조용우", "taskTitle": "3. 성경 낭독 : 겔 16:53-63 (4분)"}, {"student": "오은희", "assistant": "원정숙", "date": "2027-01-22", "num": 4, "hall": "회관", "chairman": "조용우", "taskTitle": "4. 대화 시작하기 (3분)"}, {"student": "안소희", "assistant": "김미도", "date": "2027-01-22", "num": 5, "hall": "회관", "chairman": "조용우", "taskTitle": "5. 관심이 자라도록 돕기 (4분)"}, {"student": "추태식", "assistant": "", "date": "2027-01-22", "num": 6, "hall": "회관", "chairman": "조용우", "taskTitle": "6. 우리의 신앙 설명하기 (5분)"}]}, {"row": 55, "start": "2027-01-25", "meetingDate": "2027-01-29", "label": "1월 25-31일", "event": "", "readingBook": "에스겔 17-18장", "songs": ["30", "3", "94"], "prayerOpen": "김영민", "prayerClose": "이채윤", "chairman": "박대금", "treasures": {"t1": {"title": "1. 우리는 자신의 행동에 대해 여호와께 책임을 져야 합니다 (10분)", "who": "송영달"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "추태식"}, "t3": {"title": "3. 성경 낭독 : 겔 18:1-13 (4분)", "who": "이현기"}}, "ministry": [{"title": "4. 제자가 되도록 돕기 (2분) 사회자의 연설.", "student": "박대금", "assistant": "", "num": 4}, {"title": "5. 제자가 되도록 돕기 (3분)", "student": "최현자", "assistant": "김주연", "num": 5}, {"title": "6. 제자가 되도록 돕기 (3분)", "student": "김태현", "assistant": "이윤우", "num": 6}, {"title": "7. 제자가 되도록 돕기 (4분)", "student": "최숙자", "assistant": "양미남", "num": 7}], "christianLiving": [{"title": "8. 건강 문제가 있을 때 여호와를 의지하십시오 (15분)", "who": "주동진", "ast": ""}, {"title": "9. 회중 성서 연구 : 「하진」 26장 보충 자료 “에스겔서에서 얻을 수 있는 유익” (30분)", "who": "성지환", "ast": "김준하"}], "slips": [{"student": "이현기", "assistant": "", "date": "2027-01-29", "num": 3, "hall": "회관", "chairman": "박대금", "taskTitle": "3. 성경 낭독 : 겔 18:1-13 (4분)"}, {"student": "박대금", "assistant": "", "date": "2027-01-29", "num": 4, "hall": "회관", "chairman": "박대금", "taskTitle": "4. 제자가 되도록 돕기 (2분) 사회자의 연설."}, {"student": "최현자", "assistant": "김주연", "date": "2027-01-29", "num": 5, "hall": "회관", "chairman": "박대금", "taskTitle": "5. 제자가 되도록 돕기 (3분)"}, {"student": "김태현", "assistant": "이윤우", "date": "2027-01-29", "num": 6, "hall": "회관", "chairman": "박대금", "taskTitle": "6. 제자가 되도록 돕기 (3분)"}, {"student": "최숙자", "assistant": "양미남", "date": "2027-01-29", "num": 7, "hall": "회관", "chairman": "박대금", "taskTitle": "7. 제자가 되도록 돕기 (4분)"}]}, {"row": 56, "start": "2027-02-01", "meetingDate": "2027-02-05", "label": "2월 1-7일", "event": "", "readingBook": "에스겔 19-20장", "songs": ["11", "76", "128"], "prayerOpen": "김준하", "prayerClose": "성지환", "chairman": "김광덕", "treasures": {"t1": {"title": "1. “나는 내 이름을 위해 행동하였다” (10분)", "who": "오성호"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "박승인"}, "t3": {"title": "3. 성경 낭독 : 겔 20:1-10 (4분)", "who": "이병우"}}, "ministry": [{"title": "4. 뭐라고 말할 것입니까?", "student": "조용우", "assistant": "", "num": 4}, {"title": "5. 관심이 자라도록 돕기", "student": "정명숙", "assistant": "김성희", "num": 5}, {"title": "6. 연설", "student": "신경철", "assistant": "", "num": 6}], "christianLiving": [{"title": "7. 봉사의 직무에 대한 열심을 유지하는 방법 (15분)", "who": "박대금", "ast": ""}, {"title": "8. 회중 성서 연구 : 「용하」 24장 (30분)", "who": "이종민", "ast": "김태현"}], "slips": [{"student": "이병우", "assistant": "", "date": "2027-02-05", "num": 3, "hall": "회관", "chairman": "김광덕", "taskTitle": "3. 성경 낭독 : 겔 20:1-10 (4분)"}, {"student": "조용우", "assistant": "", "date": "2027-02-05", "num": 4, "hall": "회관", "chairman": "김광덕", "taskTitle": "4. 뭐라고 말할 것입니까?"}, {"student": "정명숙", "assistant": "김성희", "date": "2027-02-05", "num": 5, "hall": "회관", "chairman": "김광덕", "taskTitle": "5. 관심이 자라도록 돕기"}, {"student": "신경철", "assistant": "", "date": "2027-02-05", "num": 6, "hall": "회관", "chairman": "김광덕", "taskTitle": "6. 연설"}]}, {"row": 57, "start": "2027-02-08", "meetingDate": "2027-02-12", "label": "2월 8-14일", "event": "", "readingBook": "에스겔 21-22장", "songs": ["122", "104", "114"], "prayerOpen": "김태현", "prayerClose": "송영달", "chairman": "성지환", "treasures": {"t1": {"title": "1. 도덕적으로 타락한 세상에서 깨끗한 상태를 유지하십시오 (10분)", "who": "박승인"}, "t2": {"title": "2. 영적 보물 찾기 (10분)", "who": "고종근"}, "t3": {"title": "3. 성경 낭독 : 겔 22:1-12 (4분)", "who": "김준하"}}, "ministry": [{"title": "4. 대화 시작하기", "student": "권주야", "assistant": "이종민", "num": 4}, {"title": "5. 관심이 자라도록 돕기", "student": "고금순", "assistant": "임순아", "num": 5}, {"title": "6. 우리의 신앙 설명하기", "student": "김화영", "assistant": "이윤서", "num": 6}], "christianLiving": [{"title": "7. 깨끗한 양심으로 여호와를 섬기십시오 (15분)", "who": "이채윤", "ast": ""}, {"title": "8. 회중 성서 연구 : 「용하」 25장 (30분)", "who": "조용우", "ast": "박대금"}], "slips": [{"student": "김준하", "assistant": "", "date": "2027-02-12", "num": 3, "hall": "회관", "chairman": "성지환", "taskTitle": "3. 성경 낭독 : 겔 22:1-12 (4분)"}, {"student": "권주야", "assistant": "이종민", "date": "2027-02-12", "num": 4, "hall": "회관", "chairman": "성지환", "taskTitle": "4. 대화 시작하기"}, {"student": "고금순", "assistant": "임순아", "date": "2027-02-12", "num": 5, "hall": "회관", "chairman": "성지환", "taskTitle": "5. 관심이 자라도록 돕기"}, {"student": "김화영", "assistant": "이윤서", "date": "2027-02-12", "num": 6, "hall": "회관", "chairman": "성지환", "taskTitle": "6. 우리의 신앙 설명하기"}]}]};
+
+const BOARD_WEEKS = DATA.boardWeeks || DATA.weeks || [];
+const SLIP_WEEKS = DATA.slipWeeks || DATA.weeks || [];
+
+const ALL_SLIPS = [];
+SLIP_WEEKS.forEach((w, wIdx) => {
+  w.slips.forEach((s, sIdx) => {
+    ALL_SLIPS.push({ ...s, weekIdx: wIdx, weekLabel: w.label, slipIdx: sIdx });
+  });
+});
+
+let state = {
+  tab: sessionStorage.getItem('mt_tab') || 'board',
+  query: sessionStorage.getItem('mt_query') || '',
+  filterOnly: sessionStorage.getItem('mt_filterOnly') !== '0',
+  boardPage: parseInt(sessionStorage.getItem('mt_boardPage') || '0', 10) || 0,
+  slipWeekIdx: parseInt(sessionStorage.getItem('mt_slipWeekIdx') || '0', 10) || 0,
+  slipCursor: 0
+};
+
+const subMeta = document.getElementById('subMeta');
+const tabBoard = document.getElementById('tabBoard');
+const tabSlips = document.getElementById('tabSlips');
+const panelBoard = document.getElementById('panelBoard');
+const panelSlips = document.getElementById('panelSlips');
+const searchInput = document.getElementById('searchInput');
+const clearSearch = document.getElementById('clearSearch');
+const nameOptions = document.getElementById('nameOptions');
+const statusBar = document.getElementById('statusBar');
+const statusText = document.getElementById('statusText');
+const filterToggle = document.getElementById('filterToggle');
+const weeksGrid = document.getElementById('weeksGrid');
+const boardPageBar = document.getElementById('boardPageBar');
+const boardPrev = document.getElementById('boardPrev');
+const boardNext = document.getElementById('boardNext');
+const boardPageLabel = document.getElementById('boardPageLabel');
+const boardRangeText = document.getElementById('boardRangeText');
+const slipWeekChips = document.getElementById('slipWeekChips');
+const slipStage = document.getElementById('slipStage');
+
+subMeta.textContent = `${DATA.congregation} · 기준일 ${DATA.updated}`;
+
+DATA.names.forEach(name => {
+  const opt = document.createElement('option');
+  opt.value = name;
+  nameOptions.appendChild(opt);
+});
+
+function appendHighlighted(parent, text, q) {
+  const str = text == null ? '' : String(text);
+  if (!q) {
+    parent.appendChild(document.createTextNode(str));
+    return;
+  }
+  const lowerStr = str.toLowerCase();
+  const lowerQ = q.toLowerCase();
+  let start = 0;
+  let idx;
+  while ((idx = lowerStr.indexOf(lowerQ, start)) !== -1) {
+    if (idx > start) {
+      parent.appendChild(document.createTextNode(str.slice(start, idx)));
+    }
+    const mark = document.createElement('mark');
+    mark.className = 'hl';
+    mark.textContent = str.slice(idx, idx + q.length);
+    parent.appendChild(mark);
+    start = idx + q.length;
+  }
+  if (start < str.length) {
+    parent.appendChild(document.createTextNode(str.slice(start)));
+  }
+}
+
+function weekHasQuery(w, q) {
+  if (!q) return true;
+  const lq = q.toLowerCase();
+  const pool = [
+    w.prayerOpen, w.prayerClose, w.chairman,
+    w.treasures.t1.who, w.treasures.t2.who, w.treasures.t3.who,
+    ...w.ministry.flatMap(m => [m.student, m.assistant]),
+    ...w.christianLiving.flatMap(c => [c.who, c.ast])
+  ];
+  return pool.some(v => v && String(v).toLowerCase().includes(lq));
+}
+
+function slipMatchesQuery(s, q) {
+  if (!q) return true;
+  const lq = q.toLowerCase();
+  return [s.student, s.assistant, s.chairman].some(v => v && String(v).toLowerCase().includes(lq));
+}
+
+function renderBoard() {
+  const q = state.query.trim();
+  const totalPages = Math.max(1, Math.ceil(BOARD_WEEKS.length / 4));
+  if (state.boardPage >= totalPages) state.boardPage = totalPages - 1;
+  if (state.boardPage < 0) state.boardPage = 0;
+
+  let displayWeeks;
+  if (q && state.filterOnly) {
+    displayWeeks = BOARD_WEEKS.filter(w => weekHasQuery(w, q));
+    boardPageBar.classList.add('hidden');
+    boardRangeText.textContent = displayWeeks.length
+      ? `${displayWeeks.length}주 검색됨`
+      : '일치하는 주간 없음';
+  } else {
+    boardPageBar.classList.remove('hidden');
+    const start = state.boardPage * 4;
+    displayWeeks = BOARD_WEEKS.slice(start, start + 4);
+    boardPrev.disabled = state.boardPage === 0;
+    boardNext.disabled = state.boardPage >= totalPages - 1;
+    boardPageLabel.textContent = `${state.boardPage + 1} / ${totalPages}`;
+    if (displayWeeks.length) {
+      boardRangeText.textContent = `${displayWeeks[0].label} ~ ${displayWeeks[displayWeeks.length - 1].label}`;
+    } else {
+      boardRangeText.textContent = '';
+    }
+  }
+
+  weeksGrid.innerHTML = '';
+  if (!displayWeeks.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.textContent = `"${q}" 이름이 포함된 주간을 찾지 못했습니다.`;
+    empty.style.gridColumn = '1 / -1';
+    weeksGrid.appendChild(empty);
+    return;
+  }
+
+  displayWeeks.forEach(w => {
+    const card = document.createElement('article');
+    card.className = 'week-block' + (w.event && !w.readingBook && !w.slips.length ? ' event-only' : '');
+
+    const top = document.createElement('div');
+    top.className = 'week-top';
+    const dEl = document.createElement('span');
+    dEl.className = 'week-date';
+    dEl.textContent = w.label;
+    top.appendChild(dEl);
+
+    if (w.readingBook) {
+      const rEl = document.createElement('span');
+      rEl.className = 'week-reading';
+      rEl.textContent = '┃ ' + w.readingBook;
+      top.appendChild(rEl);
+    }
+    if (w.event) {
+      const ev = document.createElement('span');
+      ev.className = 'week-event-tag';
+      ev.textContent = w.event;
+      top.appendChild(ev);
+    }
+    card.appendChild(top);
+
+    if (w.event && !w.readingBook && !w.chairman && !w.ministry.length) {
+      const note = document.createElement('div');
+      note.className = 'event-notice';
+      note.textContent = `${w.event} 주간`;
+      card.appendChild(note);
+      weeksGrid.appendChild(card);
+      return;
+    }
+
+    const sp = document.createElement('div');
+    sp.className = 'week-meta';
+    const songTxt = w.songs.length ? `노래 ${w.songs.join(' / ')}` : '';
+    const prayerOpen = w.prayerOpen || '';
+    const prayerClose = w.prayerClose || '';
+    if (songTxt) sp.appendChild(document.createTextNode(songTxt + '    '));
+    if (prayerOpen || prayerClose) {
+      sp.appendChild(document.createTextNode('기도 '));
+      appendHighlighted(sp, prayerOpen, q);
+      sp.appendChild(document.createTextNode(' / '));
+      appendHighlighted(sp, prayerClose, q);
+    }
+    card.appendChild(sp);
+
+    card.appendChild(makeRow('생활과 봉사 집회 사회자', w.chairman, '', q));
+
+    card.appendChild(makeSecBar('성경에 담긴 보물', 'sec-treasures'));
+    if (w.treasures.t1.title || w.treasures.t1.who) {
+      card.appendChild(makeRow(w.treasures.t1.title, w.treasures.t1.who, '', q));
+    }
+    if (w.treasures.t2.title || w.treasures.t2.who) {
+      card.appendChild(makeRow(w.treasures.t2.title, w.treasures.t2.who, '', q));
+    }
+    if (w.treasures.t3.title || w.treasures.t3.who) {
+      card.appendChild(makeRow(w.treasures.t3.title, w.treasures.t3.who, '', q));
+    }
+
+    if (w.ministry.length) {
+      card.appendChild(makeSecBar('야외 봉사에 힘쓰십시오', 'sec-ministry'));
+      w.ministry.forEach(m => {
+        card.appendChild(makeRow(m.title, m.student, m.assistant, q));
+      });
+    }
+
+    if (w.christianLiving.length) {
+      card.appendChild(makeSecBar('그리스도인 생활', 'sec-living'));
+      w.christianLiving.forEach(c => {
+        card.appendChild(makeRow(c.title, c.who, c.ast, q));
+      });
+    }
+
+    weeksGrid.appendChild(card);
+  });
+}
+
+function makeSecBar(text, cls) {
+  const bar = document.createElement('div');
+  bar.className = 'sec-bar ' + cls;
+  bar.textContent = text;
+  return bar;
+}
+
+function makeRow(title, who, ast, q) {
+  const row = document.createElement('div');
+  row.className = 'week-row';
+
+  const tWrap = document.createElement('div');
+  tWrap.className = 'week-row-title';
+  const bullet = document.createElement('span');
+  bullet.className = 'week-row-bullet';
+  bullet.textContent = '∙';
+  tWrap.appendChild(bullet);
+  tWrap.appendChild(document.createTextNode(title || ''));
+  row.appendChild(tWrap);
+
+  if (who || ast) {
+    const wWrap = document.createElement('div');
+    wWrap.className = 'week-row-who';
+    if (who) appendHighlighted(wWrap, who, q);
+    if (ast) {
+      wWrap.appendChild(document.createTextNode('('));
+      appendHighlighted(wWrap, ast, q);
+      wWrap.appendChild(document.createTextNode(')'));
+    }
+    row.appendChild(wWrap);
+  }
+  return row;
+}
+
+function renderSlips() {
+  const q = state.query.trim();
+  const slipsToolbar = document.getElementById('slipsToolbar');
+  let activeSlips = [];
+
+  if (q && state.filterOnly) {
+    slipsToolbar.classList.add('hidden');
+    const lq = q.toLowerCase();
+    const direct = ALL_SLIPS.filter(s =>
+      (s.student && s.student.toLowerCase().includes(lq)) ||
+      (s.assistant && s.assistant.toLowerCase().includes(lq))
+    );
+    const byChair = ALL_SLIPS.filter(s => {
+      const isDirect = (s.student && s.student.toLowerCase().includes(lq)) ||
+                       (s.assistant && s.assistant.toLowerCase().includes(lq));
+      return !isDirect && s.chairman && s.chairman.toLowerCase().includes(lq);
+    });
+    activeSlips = direct.length ? direct : byChair;
+  } else {
+    slipsToolbar.classList.remove('hidden');
+    slipWeekChips.innerHTML = '';
+    const weeksWithSlips = SLIP_WEEKS
+      .map((w, i) => ({ w, i }))
+      .filter(item => item.w.slips.length > 0);
+
+    if (!weeksWithSlips.some(x => x.i === state.slipWeekIdx)) {
+      state.slipWeekIdx = weeksWithSlips[0] ? weeksWithSlips[0].i : 0;
+    }
+
+    weeksWithSlips.forEach(({ w, i }) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'week-chip' + (i === state.slipWeekIdx ? ' active' : '');
+      btn.textContent = w.label;
+      btn.addEventListener('click', () => {
+        state.slipWeekIdx = i;
+        state.slipCursor = 0;
+        sessionStorage.setItem('mt_slipWeekIdx', String(i));
+        renderSlips();
+      });
+      slipWeekChips.appendChild(btn);
+    });
+
+    const curWeek = SLIP_WEEKS[state.slipWeekIdx];
+    activeSlips = curWeek
+      ? curWeek.slips.map((s, sIdx) => ({ ...s, weekIdx: state.slipWeekIdx, weekLabel: curWeek.label, slipIdx: sIdx }))
+      : [];
+  }
+
+  slipStage.innerHTML = '';
+  if (!activeSlips.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.style.width = '100%';
+    empty.style.maxWidth = '520px';
+    empty.textContent = q
+      ? `"${q}" 이름에 해당하는 임명장을 찾지 못했습니다.`
+      : '선택한 주간에 배정된 임명장이 없습니다.';
+    slipStage.appendChild(empty);
+    return;
+  }
+
+  if (state.slipCursor >= activeSlips.length) state.slipCursor = 0;
+  if (state.slipCursor < 0) state.slipCursor = 0;
+
+  const pillsRow = document.createElement('div');
+  pillsRow.className = 'slip-selector-row';
+  activeSlips.forEach((s, idx) => {
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    const isHit = q && slipMatchesQuery(s, q);
+    pill.className = 'person-pill' + (idx === state.slipCursor ? ' active' : '') + (isHit && idx !== state.slipCursor ? ' matched' : '');
+    pill.textContent = (q && state.filterOnly)
+      ? `${s.date.slice(5)} · ${s.student}`
+      : `${s.num}번 ${s.student}`;
+    pill.addEventListener('click', () => {
+      state.slipCursor = idx;
+      renderSlips();
+    });
+    pillsRow.appendChild(pill);
+  });
+  slipStage.appendChild(pillsRow);
+
+  const mainCol = document.createElement('div');
+  mainCol.className = 'slip-main';
+
+  const nav = document.createElement('div');
+  nav.className = 'slip-nav-bar';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'pager-btn';
+  prevBtn.textContent = '이전 사람';
+  prevBtn.disabled = state.slipCursor === 0;
+  prevBtn.addEventListener('click', () => {
+    state.slipCursor -= 1;
+    renderSlips();
+  });
+
+  const counter = document.createElement('span');
+  counter.className = 'pager-label';
+  counter.textContent = `${state.slipCursor + 1} / ${activeSlips.length}명`;
+
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'pager-btn';
+  nextBtn.textContent = '다음 사람';
+  nextBtn.disabled = state.slipCursor >= activeSlips.length - 1;
+  nextBtn.addEventListener('click', () => {
+    state.slipCursor += 1;
+    renderSlips();
+  });
+
+  nav.appendChild(prevBtn);
+  nav.appendChild(counter);
+  nav.appendChild(nextBtn);
+  mainCol.appendChild(nav);
+
+  const slip = activeSlips[state.slipCursor];
+  const card = document.createElement('article');
+  card.className = 'slip-card';
+
+  const head = document.createElement('div');
+  head.className = 'slip-head';
+  const h1 = document.createElement('p');
+  h1.className = 'slip-head-main';
+  h1.textContent = '그리스도인 생활과 봉사';
+  const h2 = document.createElement('p');
+  h2.className = 'slip-head-sub';
+  h2.textContent = '집회 과제';
+  head.appendChild(h1);
+  head.appendChild(h2);
+  card.appendChild(head);
+
+  const fields = document.createElement('div');
+  fields.className = 'slip-fields';
+
+  function addField(label, val, highlight, extraCls) {
+    const l = document.createElement('div');
+    l.className = 'slip-label';
+    l.textContent = label;
+    const c = document.createElement('div');
+    c.className = 'slip-colon';
+    c.textContent = ':';
+    const v = document.createElement('div');
+    v.className = 'slip-val' + (extraCls ? ' ' + extraCls : '');
+    if (highlight) {
+      appendHighlighted(v, val || '', q);
+    } else {
+      v.textContent = val || '';
+    }
+    fields.appendChild(l);
+    fields.appendChild(c);
+    fields.appendChild(v);
+  }
+
+  addField('이름', slip.student, true, 'name-val');
+  addField('보조자', slip.assistant || '', true, '');
+  addField('일자', slip.date, false, '');
+  addField('과제번호', String(slip.num), false, '');
+  card.appendChild(fields);
+
+  const place = document.createElement('div');
+  place.className = 'slip-place';
+  const pt = document.createElement('p');
+  pt.className = 'slip-place-title';
+  pt.textContent = '과제를 수행할 장소:';
+  place.appendChild(pt);
+
+  ['회관', '보조 교실 1', '보조 교실 2'].forEach(room => {
+    const line = document.createElement('div');
+    line.className = 'slip-check';
+    line.textContent = (slip.hall === room ? '▣  ' : '□  ') + room;
+    place.appendChild(line);
+  });
+  card.appendChild(place);
+
+  const note = document.createElement('p');
+  note.className = 'slip-note';
+  note.textContent = '학생이 유의할 점: 「생활과 봉사 집회 교재」에서 과제를 위한 근거 자료와 학습 요점을 찾아볼 수 있습니다. 과제에 대한 지침을 「그리스도인 생활과 봉사 집회 지침」(S-38)에서 살펴보시기 바랍니다.';
+  card.appendChild(note);
+
+  const chair = document.createElement('p');
+  chair.className = 'slip-chairman';
+  chair.appendChild(document.createTextNode('- 사회자  :  '));
+  appendHighlighted(chair, slip.chairman || '', q);
+  chair.appendChild(document.createTextNode(' -'));
+  card.appendChild(chair);
+
+  mainCol.appendChild(card);
+  slipStage.appendChild(mainCol);
+}
+
+function renderStatus() {
+  const q = state.query.trim();
+  clearSearch.classList.toggle('show', q.length > 0);
+  if (!q) {
+    statusBar.classList.remove('show');
+    return;
+  }
+  const lq = q.toLowerCase();
+  const matchedWeeks = BOARD_WEEKS.filter(w => weekHasQuery(w, q)).length;
+  const matchedSlips = ALL_SLIPS.filter(s =>
+    (s.student && s.student.toLowerCase().includes(lq)) ||
+    (s.assistant && s.assistant.toLowerCase().includes(lq))
+  ).length;
+
+  statusText.innerHTML = '';
+  const strong = document.createElement('strong');
+  strong.textContent = q;
+  statusText.appendChild(strong);
+  statusText.appendChild(document.createTextNode(` · 게시용 ${matchedWeeks}주 · 임명장 ${matchedSlips}장`));
+
+  filterToggle.setAttribute('aria-pressed', String(state.filterOnly));
+  filterToggle.textContent = state.filterOnly ? '검색 결과만 보기' : '전체 보기';
+  statusBar.classList.add('show');
+}
+
+function renderAll() {
+  const isBoard = state.tab === 'board';
+  tabBoard.setAttribute('aria-selected', String(isBoard));
+  tabSlips.setAttribute('aria-selected', String(!isBoard));
+  panelBoard.classList.toggle('hidden', !isBoard);
+  panelSlips.classList.toggle('hidden', isBoard);
+  renderStatus();
+  if (isBoard) renderBoard();
+  else renderSlips();
+}
+
+tabBoard.addEventListener('click', () => {
+  state.tab = 'board';
+  sessionStorage.setItem('mt_tab', 'board');
+  renderAll();
+});
+
+tabSlips.addEventListener('click', () => {
+  state.tab = 'slips';
+  sessionStorage.setItem('mt_tab', 'slips');
+  renderAll();
+});
+
+searchInput.addEventListener('input', () => {
+  state.query = searchInput.value;
+  state.slipCursor = 0;
+  sessionStorage.setItem('mt_query', state.query);
+  renderAll();
+});
+
+clearSearch.addEventListener('click', () => {
+  searchInput.value = '';
+  state.query = '';
+  state.slipCursor = 0;
+  sessionStorage.setItem('mt_query', '');
+  renderAll();
+  searchInput.focus();
+});
+
+filterToggle.addEventListener('click', () => {
+  state.filterOnly = !state.filterOnly;
+  state.slipCursor = 0;
+  sessionStorage.setItem('mt_filterOnly', state.filterOnly ? '1' : '0');
+  renderAll();
+});
+
+boardPrev.addEventListener('click', () => {
+  state.boardPage -= 1;
+  sessionStorage.setItem('mt_boardPage', String(state.boardPage));
+  renderBoard();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+boardNext.addEventListener('click', () => {
+  state.boardPage += 1;
+  sessionStorage.setItem('mt_boardPage', String(state.boardPage));
+  renderBoard();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+searchInput.value = state.query;
+renderAll();
+</script>
+</body>
+</html>
